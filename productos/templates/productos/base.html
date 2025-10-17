@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ecommerce Backend{% endblock %}</title>
+
+    {% load static %}
+    
+    <link rel="stylesheet" type="text/css" href="{% static 'productos/style.css' %}">
+    
+    </head>
+<body>
+    <nav>
+        <a href="{% url 'principal' %}">Página Principal</a>
+        
+        {% for cat in categorias %}
+            <a href="{% url 'productos_por_categoria' cat.id %}">{{ cat.nombre }}</a>
+        {% endfor %}
+    </nav>
+
+    <div class="content"> {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; Evaluación Sumativa 2 - Programación Back End</p>
+    </footer>
+</body>
+</html>

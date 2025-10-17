@@ -1,0 +1,30 @@
+{% extends "productos/base.html" %}
+
+{% block title %}Detalle de {{ producto.nombre }}{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'principal' %}">← Volver a la Página Principal</a></p>
+
+    <div class="detalle-container"> 
+        
+        <div class="detalle-img">
+            {% if producto.imagen %}
+                <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}"> 
+            {% endif %}
+        </div>
+
+        <div class="detalle-info">
+            <h1>{{ producto.nombre }}</h1>
+            
+            <h2>Información</h2>
+            <ul>
+                <li><strong>Precio:</strong> ${{ producto.precio }}</li> 
+                <li><strong>Stock:</strong> {{ producto.stock }} unidades</li> 
+                <li><strong>Categoría:</strong> {{ producto.categoria.nombre }}</li>
+            </ul>
+
+            <h3>Descripción</h3>
+            <p>{{ producto.descripcion }}</p> 
+        </div>
+    </div>
+    {% endblock %}

@@ -1,0 +1,28 @@
+{% extends "productos/base.html" %}
+
+{% block title %}Categoría: {{ categoria_actual.nombre }}{% endblock %}
+
+{% block content %}
+    <h1>Productos en la Categoría: {{ categoria_actual.nombre }}</h1>
+    
+    <p><a href="{% url 'principal' %}">← Volver a la Página Principal</a></p>
+
+    <div class="productos-list">
+        {% for producto in productos %}
+            <div class="producto-card">
+                <h2>{{ producto.nombre }}</h2>
+                <strong>Precio: ${{ producto.precio|floatformat:"0" }}</strong>
+                <p>Stock: {{ producto.stock }}</p>
+                
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}" style="width:200px;">
+                {% endif %}
+                
+                <p><a href="{% url 'detalle_producto' producto.id %}">Ver Detalles del Producto</a></p>
+            </div>
+            <hr>
+        {% empty %}
+            <p>No hay productos en esta categoría.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

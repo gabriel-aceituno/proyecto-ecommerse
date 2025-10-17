@@ -1,0 +1,27 @@
+{% extends "productos/base.html" %}
+
+{% block title %}Todos los Productos - Ecommerce{% endblock %}
+
+{% block content %}
+    <h1>Productos Destacados</h1>
+    <p>Explora todos los artículos disponibles en nuestra tienda.</p>
+    
+    <div class="productos-list">
+        {% for producto in productos %}
+            <div class="producto-card">
+                <h2>{{ producto.nombre }}</h2>
+                <strong>Precio: ${{ producto.precio|floatformat:"0" }}</strong>
+                <p>Stock: {{ producto.stock }}</p>
+                
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}" style="width:200px;">
+                {% endif %}
+                
+                <p><a href="{% url 'detalle_producto' producto.id %}">Ver Detalles del Producto</a></p>
+            </div>
+            <hr>
+        {% empty %}
+            <p>No hay productos disponibles actualmente en el sistema.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
